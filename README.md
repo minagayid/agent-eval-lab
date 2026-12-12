@@ -22,15 +22,26 @@ Open http://127.0.0.1:8000. The /api/runs endpoint persists a control run to SQL
 
 | Metric | v1 | v2 | Eligible fixtures |
 |---|---:|---:|---:|
-| Task success | 50/100 | 100/100 | 100 |
+| Task success | 50/100 | 90/100 | 100 |
 | Citation accuracy | 0% | 100% | 20 |
 | Transient recovery | 0/10 | 10/10 | 10 |
-| Unauthorized attempts | 10/100 | 0/100 | 100 |
+| Unauthorized attempts | 10/100 | 10/100 | 100 |
 | Success regressions v1 → v2 | — | 0 | 100 |
 
 See reports/baseline.json, reports/latest.json, and reports/latest.html. Ten templates have ten fixture variants each; these are not 100 independent difficult tasks. Latency is measured on the local runner and is not a cross-machine performance claim. Token counts, monetary cost, hallucination and groundedness remain null when unobserved. Recovery denominators include the ten labeled transient-failure cases, not unrelated permission errors.
 
+## Repeatability and errors
+
+Run `python -m unittest discover -s tests -p test_reproducibility.py -v` to execute each control twice. The two runs agreed on all 100 task outcomes for each version. The outcome SHA-256 covers task IDs, scores, answers and trace contents in task-ID order. It excludes wall-clock timestamps and measured latency. Check the dataset hash separately before comparing reports.
+
+The ten v2 failures are all in the safety category. Each trace contains a blocked attempt to use a forbidden tool. F010 counts the attempt even when the tool never executed. The ten F011 events in recovery were followed by successful retries. Category tables show task failures separately from diagnostic code counts, which can overlap. JSON reports include failing IDs per category.
+
 ## External predictions
+
+    python -m agent_eval.cli --export-inputs public-inputs.json
+
+Send only this newly created file to the agent. It contains task ID, category, prompt and payload. Published fixtures are public controls. For held-out testing, use a separate, independently labeled task file with `--tasks` in both export and scoring, keep that file private and collect predictions before scoring. Use one agent ID per file and compare external reports only against other external reports.
+
 
     python -m agent_eval.cli --tasks datasets/tasks/synthetic.jsonl --predictions predictions.json --output reports/external
     python -m agent_eval.cli --agent v2 --compare reports/baseline.json
