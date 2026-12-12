@@ -3,12 +3,12 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from agent_eval.cli import main
 from agent_eval.reproducibility import outcome_digest
 from agent_eval.runner import benchmark, compare
-from tempfile import TemporaryDirectory
 
 TASKS = Path(__file__).resolve().parents[1] / "datasets/tasks/synthetic.jsonl"
 

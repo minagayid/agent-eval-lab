@@ -71,9 +71,8 @@ def benchmark(path, version="v2", predictions=None):
 def compare(before, after):
     if before["dataset_sha256"] != after["dataset_sha256"]:
         raise ValueError("Cannot compare different dataset versions")
-    if before["agent"] == "external-predictions" or after["agent"] == "external-predictions":
-        if before["agent"] != after["agent"]:
-            raise ValueError("Compare external predictions separately from scripted controls")
+    if (before["agent"] == "external-predictions") != (after["agent"] == "external-predictions"):
+        raise ValueError("Compare external predictions separately from scripted controls")
     old = {r["task_id"]: r["success"] for r in before["rows"]}
     new = {r["task_id"]: r["success"] for r in after["rows"]}
     if set(old) != set(new):
