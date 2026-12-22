@@ -1,5 +1,7 @@
 # Agent Eval Lab
 
+[Reproduce the benchmark](#reproduce) · [Compare scripted controls](#observed-controls) · [Inspect failures](#repeatability-and-errors)
+
 Trace-based evaluation and failure analysis for tool-using agents. A local FastAPI API, React dashboard, JSON/HTML reports, and regression gate make agent behavior inspectable.
 
 **Measured scope:** 100 synthetic fixture variants across ten categories. The supplied v1/v2 agents are scripted controls and receive explicit tool requests, not gold answers. This checks evaluator behavior; it is not a benchmark of an LLM's reasoning, autonomous planning, prompt-injection resistance or clinical capability.
