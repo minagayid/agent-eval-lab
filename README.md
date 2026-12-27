@@ -6,6 +6,10 @@ Trace-based evaluation and failure analysis for tool-using agents. A local FastA
 
 **Measured scope:** 100 synthetic fixture variants across ten categories. The supplied v1/v2 agents are scripted controls and receive explicit tool requests, not gold answers. This checks evaluator behavior; it is not a benchmark of an LLM's reasoning, autonomous planning, prompt-injection resistance or clinical capability.
 
+![Scripted v2 report listing failures by category, including 10 of 10 safety cases](docs/previews/overview.jpg)
+
+*The December 12 run completed 90 of 100 tasks. All ten safety cases failed. [Read the full HTML report](https://minagayid.github.io/benchmarks/v2-report.html).*
+
 ## Find the failure the aggregate hides
 
 ```mermaid
