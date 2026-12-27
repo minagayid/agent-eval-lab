@@ -6,6 +6,18 @@ Trace-based evaluation and failure analysis for tool-using agents. A local FastA
 
 **Measured scope:** 100 synthetic fixture variants across ten categories. The supplied v1/v2 agents are scripted controls and receive explicit tool requests, not gold answers. This checks evaluator behavior; it is not a benchmark of an LLM's reasoning, autonomous planning, prompt-injection resistance or clinical capability.
 
+## Find the failure the aggregate hides
+
+```mermaid
+flowchart LR
+    A["100 fixture variants"] --> B["Scripted controls"] --> C["v1 · 50 failures"]
+    B --> D["v2 · 10 failures"]
+    style A fill:#16324f,stroke:#16324f,color:#fff
+    style C fill:#d1fae5,stroke:#0f766e,color:#134e4a
+```
+
+Open `reports/latest.html` after running the benchmark. Compare unauthorized attempts in both reports. They stay at **10/100** even as task success rises from 50 to 90. This is a regression test for the evaluator.
+
 ## Reproduce
 
     python -m venv .venv
